@@ -1,7 +1,7 @@
-import { sampleTickets } from "src/data/sampleData";
-import { CreateTicket, Ticket, UrgencyTicket } from "../models/ticketModel";
+import { sampleTickets } from "../../../data/sampleData";
+import { CreateTicket, Ticket} from "../models/ticketModel";
 
-const tickets: Ticket[] = [];
+const tickets: Ticket[] = sampleTickets;
 
 let nextId = 1;
 
@@ -64,12 +64,11 @@ export const deleteTicket = async (id: number): Promise<void> => {
 export const getTicketUrgency = async (id: number) => {
   const ticket = tickets.find(ticket => ticket.id === id);
   if (!ticket) {
-    throw new Error(`Ticket with ID ${id} not found`);
+    throw new Error(`Ticket not found`);
   }
 
   if (ticket.status === "resolved") {
     return {
-      message: "Ticket urgency calculated",
       id: ticket.id,
       title: ticket.title,
       priority: ticket.priority,
@@ -104,7 +103,6 @@ export const getTicketUrgency = async (id: number) => {
   }
 
   return {
-    message: "Ticket urgency calculated.",
     id: ticket.id,
     title: ticket.title,
     priority: ticket.priority,

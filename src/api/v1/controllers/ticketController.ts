@@ -1,8 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
-import { HTTP_STATUS } from 'src/constants/httpConstants';
+import { HTTP_STATUS } from '../../../constants/httpConstants';
 import * as ticketService from '../services/ticketService';
 import type { Ticket, UrgencyTicket} from "../models/ticketModel"
-import { stat } from 'node:fs';
 
 export const createTicket = async(
     req: Request,
@@ -63,7 +62,7 @@ export const getTicketById = async (
     try {
         const id = Number(req.params.id);
 
-        const ticket: Ticket[] = await ticketService.getTicketById(id);
+        const ticket: Ticket = await ticketService.getTicketById(id);
 
         res.status(HTTP_STATUS.OK).json({
             message: "Ticket retrieved successfully",
@@ -146,19 +145,22 @@ export const getTicketUrgency = async (
 ): Promise<void> => {
     try {
         const id = Number(req.params.id);
-        const urgencyTicket: UrgencyTicket | null = await ticketService.getTicketUrgency(id);
+        const urgencyTicket: UrgencyTicket | undefined = await ticketService.getTicketUrgency(id);
 
         if (!urgencyTicket) {
             res.status(HTTP_STATUS.NOT_FOUND).json({
-            error: "Ticket not found",
-        });
-        return;
-    }
+                error: "Ticket not found",
+            });
+            return;
+        }
+
         res.status(HTTP_STATUS.OK).json({
             message: "Ticket urgency calculated",
             data: urgencyTicket,
         });
-    } catch (error) {
-        next(error);
+    } catch (error: any) { // <-- Fixed: named it 'error' and typed it as 'any'
+        res.status(HTTP_STATUS.NOT_FOUND).json({ 
+            error: error.message || "Ticket not found"
+        });
     }
 };

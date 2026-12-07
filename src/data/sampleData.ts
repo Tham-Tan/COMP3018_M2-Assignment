@@ -1,9 +1,9 @@
-import { Ticket } from "..api/v1/models/ticketModel";
+import { Ticket } from "../api/v1/models/ticketModel";
 
-const getDateMinusDays = (days: number): string => {
-    const date = new.Date();
+const getDateMinusDays = (days: number): Date => {
+    const date = new Date();
     date.setDate(date.getDate() - days);
-    return date.toISOString()
+    return date
 };
 
 export const sampleTickets: Ticket[] = [
